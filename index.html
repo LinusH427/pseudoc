@@ -128,7 +128,40 @@
         <strong>macOS</strong><span>Disk-Image (.dmg), 92 MB</span>
       </a>
     </div>
-    <p class="dl-hint">Erster Start auf dem Mac: Rechtsklick auf PseuDoc › Öffnen. Unter Windows bei einer Warnung: Weitere Informationen › Trotzdem ausführen.</p>
+    <details class="guide" id="anleitung">
+      <summary><div>Installationsanleitung <span>· Mac-Sperre umgehen, Windows-Warnung, Lizenzcode</span></div></summary>
+      <div class="gbody">
+        <div>
+          <h3>macOS</h3>
+          <p class="req">Mac mit Apple-Chip (M1 oder neuer), macOS 11 oder neuer</p>
+          <ol>
+            <li>Doppelklick auf <b>PseuDoc-macOS.dmg</b> und PseuDoc in den Ordner <b>Programme</b> ziehen.</li>
+            <li>PseuDoc in Programme öffnen. macOS blockiert den Start, weil die App nicht von Apple notarisiert ist. <b>Fertig</b> klicken, nicht „In den Papierkorb“.</li>
+            <li><b>Systemeinstellungen › Datenschutz &amp; Sicherheit</b>, ganz nach unten scrollen und bei PseuDoc auf <b>Dennoch öffnen</b> klicken.</li>
+            <li>Mit Passwort oder Touch ID bestätigen und noch einmal <b>Dennoch öffnen</b>. Ab jetzt startet PseuDoc normal.</li>
+          </ol>
+          <div class="alt">
+            <p><b>Meldung „PseuDoc ist beschädigt“?</b> Die App ist nicht defekt, macOS hat sie nur als Download markiert. Im Terminal einfügen und Enter drücken:</p>
+            <div class="cmd"><code>xattr -dr com.apple.quarantine /Applications/PseuDoc.app</code><button type="button" class="copy">Kopieren</button></div>
+            <p>Bis macOS 14 reicht auch: Rechtsklick auf PseuDoc › Öffnen › Öffnen.</p>
+          </div>
+        </div>
+        <div>
+          <h3>Windows</h3>
+          <p class="req">Windows 10 oder 11 (64 Bit), keine Admin-Rechte nötig</p>
+          <ol>
+            <li><b>PseuDoc-Windows-Setup.exe</b> starten.</li>
+            <li>Erscheint „Der Computer wurde durch Windows geschützt“: <b>Weitere Informationen › Trotzdem ausführen</b>. Die Warnung kommt, weil die App nicht signiert ist.</li>
+            <li>Installer durchklicken. Optional „Rechtsklick-Menü im Explorer“ ankreuzen.</li>
+            <li>PseuDoc über das Startmenü öffnen.</li>
+          </ol>
+          <div class="alt">
+            <p><b>Fenster bleibt leer?</b> Die „Microsoft Edge WebView2 Runtime“ bei Microsoft installieren. Auf Windows 10/11 ist sie meist schon da.</p>
+          </div>
+        </div>
+        <p class="last"><b>Zum Schluss: Lizenzcode.</b> Beim ersten Start fragt PseuDoc nach Ihrem Code (z. B. K7QM-2XD9-B4TH-8NWC). Einfügen, <b>Freischalten</b> klicken, fertig. Noch keinen Code? <a class="js-contact" href="#download">Lizenz anfragen</a>.</p>
+      </div>
+    </details>
     <div class="licence">
       <p><b>Für die Nutzung brauchen Sie eine Lizenz.</b> Schreiben Sie uns, wir schicken Ihnen Ihren Lizenzcode.</p>
       <a class="btn btn-primary js-contact" href="#download">Lizenz anfragen</a>

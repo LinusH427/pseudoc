@@ -84,3 +84,11 @@ if (stage) {
     }, { threshold: .35 }).observe(stage);
   }
 }
+
+// ---- install guide: copy the Terminal command
+document.querySelectorAll(".cmd .copy").forEach(b => b.addEventListener("click", async () => {
+  const label = b.textContent;
+  try { await navigator.clipboard.writeText(b.previousElementSibling.textContent); b.textContent = EN ? "Copied" : "Kopiert"; }
+  catch { b.textContent = EN ? "Select & copy" : "Markieren & kopieren"; }
+  setTimeout(() => b.textContent = label, 1800);
+}));
