@@ -104,7 +104,7 @@
       <summary><div>For developers: how PseuDoc works<span>Detection, replacement, formats</span></div></summary>
       <div class="tgrid">
         <div><h4>Stack</h4><p>Python, UI via <code>pywebview</code> without a local server. <code>lxml</code> for Office/ODF, <code>PyMuPDF</code> for PDF. No network code, no telemetry.</p></div>
-        <div><h4>Detection</h4><p>Rule-based: regexes with validators (IBAN mod 97, Luhn, German tax ID check digit), first-name dictionaries, titles, salutations, form labels and table columns such as “surname”. On the Mac, also the name recognition built into macOS for names without a title – on the device, with no data transfer.</p></div>
+        <div><h4>Detection</h4><p>Rule-based: regexes with validators (IBAN mod 97, Luhn, German tax ID check digit), first-name dictionaries, titles, salutations, form labels and table columns such as “surname”. Plus local AI: a language model for names without a title (Mac: built into macOS, Windows: bundled) and face and text recognition in images – on the device, with no data transfer.</p></div>
         <div><h4>Pseudonyms</h4><p>Matches are grouped into entities, so spelling variants of the same person get the same pseudonym <code>[CATEGORY-n]</code>.</p></div>
         <div><h4>Replacement across runs</h4><p>One regex built from all matches, longest first, with word boundaries. Matching runs on the whole paragraph, even when Word splits a name across several runs. Formatting is kept.</p></div>
         <div><h4>Formats</h4><p>OOXML including headers/footers, comments, text boxes, charts, notes, tracked changes and embedded files. Plus ODF, PDF, e-mail and text. <code>.doc</code>/<code>.rtf</code> are converted offline.</p></div>
