@@ -67,6 +67,9 @@ section{padding:clamp(56px,8vw,96px) 0}
 .steps li{display:flex;align-items:center;gap:8px;padding:8px 14px 8px 8px;border:1px solid var(--line);border-radius:999px;font-size:15px;font-weight:550;background:#fff}
 .steps li>b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font-size:12.5px}
 .steps .tok{font-size:.85em}
+.quip{margin:18px 6px 0;font-size:clamp(18px,1.8vw,22px);font-weight:650;letter-spacing:-.01em}
+.quip span{display:block;color:var(--muted);font-size:15px;font-weight:500;margin-top:2px}
+.quip span::before{content:"– "}
 .hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .founders{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;margin-top:44px;padding-top:24px;border-top:1px solid var(--line);text-decoration:none}
 .faces{display:flex}
