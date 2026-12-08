@@ -211,6 +211,78 @@ footer a:hover{color:var(--ink)}
 footer .fhf{display:flex;align-items:center;gap:12px}
 footer .fhf img{height:22px}
 @media (max-width:560px){.nav .sep,.fh-nav{display:none}}
+
+/* --- v3 --- */
+.ai{background:radial-gradient(800px 420px at 90% 10%,rgba(125,255,196,.12),transparent 60%),
+  radial-gradient(800px 500px at 0% 100%,rgba(31,94,255,.35),transparent 60%),var(--navy);color:#fff}
+.ai .eyebrow{color:var(--mint)}
+.ai .lead{color:#b4c2d9}
+.ai-tag{display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:700;padding:6px 12px;border-radius:99px;
+  background:rgba(125,255,196,.12);color:var(--mint);margin-bottom:18px}
+.ai h2{font-size:clamp(32px,4.6vw,54px)}
+.ai h2 em{font-style:normal;color:var(--mint)}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:48px;counter-reset:f}
+@media (max-width:960px){.flow{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.flow{grid-template-columns:1fr}}
+.fl{position:relative;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:var(--r);padding:22px}
+.fl::before{counter-increment:f;content:counter(f);position:absolute;top:18px;right:18px;font-weight:800;color:rgba(255,255,255,.25);font-size:22px}
+.fl h3{font-size:17px;margin:12px 0 10px}
+.fl.hl{border-color:var(--mint);background:rgba(125,255,196,.07)}
+.bubble{font-size:14px;line-height:1.55;border-radius:12px;padding:10px 12px;background:rgba(255,255,255,.08);color:#dbe4f3}
+.bubble code,.tok{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.88em;background:rgba(125,255,196,.15);color:var(--mint);
+  padding:1px 5px;border-radius:5px;white-space:nowrap}
+.bubble .red{background:rgba(255,118,118,.18);color:#ffb3b3;padding:1px 5px;border-radius:5px}
+.bubble .who{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8fa0bb;margin-bottom:4px}
+.ai-points{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:30px;color:#cfe0ff;font-size:15.5px}
+.ai-points span::before{content:"✓ ";color:var(--mint);font-weight:800}
+
+.vp-big{font-size:clamp(30px,4.4vw,52px);line-height:1.12;letter-spacing:-.025em;max-width:20ch;margin:14px 0 0}
+.vp-big em{font-style:normal;color:var(--brand)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:48px 0 20px}
+@media (max-width:860px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{border-radius:var(--r);padding:24px;background:var(--soft)}
+.stat b{display:block;font-size:clamp(30px,3.4vw,40px);letter-spacing:-.03em;color:var(--navy);line-height:1.1}
+.stat span{color:var(--muted);font-size:15px}
+.vps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media (max-width:860px){.vps{grid-template-columns:1fr}}
+.vp{border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.vp h3{margin-bottom:6px}
+.vp p{color:var(--muted);font-size:15.5px}
+
+.prices{display:grid;grid-template-columns:repeat(2,minmax(0,420px));gap:20px;justify-content:center}
+@media (max-width:760px){.prices{grid-template-columns:1fr}}
+.price{position:relative;background:#fff;border:1px solid var(--line);border-radius:22px;padding:32px;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.price.ent{background:var(--navy);color:#fff;border-color:var(--navy)}
+.price .tag{position:absolute;top:-13px;left:32px;background:var(--mint);color:var(--navy);font-size:12.5px;font-weight:800;padding:5px 12px;border-radius:99px}
+.price h3{font-size:20px}
+.price .sub{color:var(--muted);font-size:15px;margin-top:4px}
+.price.ent .sub{color:#9fb0c9}
+.amount{margin:22px 0 4px;display:flex;align-items:baseline;gap:6px}
+.amount b{font-size:46px;letter-spacing:-.03em;line-height:1}
+.amount span{color:var(--muted)}
+.price.ent .amount span{color:#9fb0c9}
+.trial{display:inline-block;font-size:14px;font-weight:700;color:var(--ok);background:#e3f6ee;padding:4px 10px;border-radius:8px;margin-top:6px}
+.price.ent .trial{color:var(--mint);background:rgba(125,255,196,.12)}
+.price ul{list-style:none;padding:0;margin:24px 0 28px;display:grid;gap:10px;font-size:15.5px}
+.price li::before{content:"✓";color:var(--ok);font-weight:800;margin-right:10px}
+.price.ent li::before{color:var(--mint)}
+.price .btn{margin-top:auto;justify-content:center}
+.price-note{text-align:center;color:var(--muted);font-size:14px;margin-top:22px}
+
+.tech{margin-top:28px;border:1px solid rgba(255,255,255,.12);border-radius:var(--r);background:rgba(255,255,255,.03);padding:0}
+.tech>summary{padding:22px 26px;font-size:17px;color:#fff;align-items:center}
+.tech>summary::after{color:var(--mint)}
+.tech>summary small{display:block;font-weight:500;color:#8fa0bb;font-size:14px;margin-top:2px}
+.tech-body{padding:4px 26px 30px;color:#c3cfe2;font-size:15.5px}
+.pipe{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 26px;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:13.5px}
+.pipe span{padding:7px 12px;border-radius:9px;background:rgba(255,255,255,.07);color:#fff}
+.pipe i{font-style:normal;color:var(--mint)}
+.tgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px 36px}
+@media (max-width:860px){.tgrid{grid-template-columns:1fr}}
+.tgrid h4{margin:0 0 6px;color:#fff;font-size:15.5px}
+.tgrid p,.tgrid li{color:#aebbd0;font-size:15px}
+.tgrid ul{margin:0;padding-left:18px}
+.tech code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.86em;background:rgba(255,255,255,.08);color:#dbe4f3;padding:1px 5px;border-radius:5px}
 </style>
 </head>
 <body>
@@ -221,10 +293,10 @@ footer .fhf img{height:22px}
     <span class="sep" aria-hidden="true"></span>
     <img class="fh-nav" src="assets/fh-muenster.svg" alt="FH Münster" height="20">
     <ul>
+      <li><a href="#ki">KI</a></li>
       <li><a href="#team">Team</a></li>
-      <li><a href="#video">Video</a></li>
-      <li><a href="#so-gehts">So geht’s</a></li>
-      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#preise">Preise</a></li>
+      <li><a href="#technik">Technik</a></li>
     </ul>
     <a class="btn btn-primary js-contact" href="#kontakt">Download anfragen</a>
   </div>
@@ -241,7 +313,7 @@ footer .fhf img{height:22px}
         <span class="pill">Mac &amp; Windows</span>
       </div>
       <h1>Personenbezogene Daten raus.<br><em>Dokument bleibt nutzbar.</em></h1>
-      <p class="lead">PseuDoc ersetzt Namen, Adressen, IBANs &amp; Co. durch Pseudonyme, direkt auf Ihrem Rechner.</p>
+      <p class="lead">Ihr Dokument geht auf Reisen, die Personen darin bleiben zu Hause. PseuDoc ersetzt Namen, Adressen, IBANs &amp; Co. durch Pseudonyme, direkt auf Ihrem Rechner.</p>
       <div class="cta-row" style="margin-top:34px">
         <a class="btn btn-primary js-contact" href="#kontakt">Download anfragen</a>
         <a class="btn btn-ghost" href="#video"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Video ansehen</a>
@@ -288,6 +360,33 @@ footer .fhf img{height:22px}
   </div>
 </section>
 
+<section class="ai" id="ki">
+  <div class="wrap">
+    <span class="ai-tag">★ Der wichtigste Anwendungsfall</span>
+    <h2>KI nutzen. <em>Ohne Klardaten.</em></h2>
+    <p class="lead" style="margin-top:16px">ChatGPT, Copilot &amp; Co. sollen Ihre Texte zusammenfassen, übersetzen oder verbessern, aber Kundendaten haben dort nichts verloren. Mit PseuDoc arbeitet die KI nur mit Pseudonymen.</p>
+    <div class="flow">
+      <div class="fl">
+        <h3>Original</h3>
+        <div class="bubble"><span class="who">Ihr Dokument</span>Vertrag mit <span class="red">Anna Schneider</span>, IBAN <span class="red">DE89 3704 …</span></div>
+      </div>
+      <div class="fl">
+        <h3>PseuDoc, lokal</h3>
+        <div class="bubble"><span class="who">Pseudonymisiert</span>Vertrag mit <code>[PERSON-1]</code>, IBAN <code>[IBAN-1]</code></div>
+      </div>
+      <div class="fl">
+        <h3>KI-Tool</h3>
+        <div class="bubble"><span class="who">KI-Antwort</span><code>[PERSON-1]</code> kann mit 3 Monaten Frist kündigen.</div>
+      </div>
+      <div class="fl hl">
+        <h3>Zurückverwandeln</h3>
+        <div class="bubble"><span class="who">Mit Schlüsseldatei</span><b style="color:#fff">Anna Schneider</b> kann mit 3 Monaten Frist kündigen.</div>
+      </div>
+    </div>
+    <div class="ai-points"><span>Die KI sieht nie echte Namen</span><span>Zusammenhänge bleiben erhalten</span><span>KI-Antwort per Schlüsseldatei zurück zum Klartext</span></div>
+  </div>
+</section>
+
 <section class="video-sec" id="video" aria-label="Produktvideo">
   <div class="wrap">
     <!-- VIDEO EINBINDEN: data-youtube="VIDEO-ID" ODER data-mp4="assets/pseudoc.mp4" setzen. -->
@@ -312,8 +411,8 @@ footer .fhf img{height:22px}
     <div class="grid3">
       <div class="card">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2M20 14h2M9 13v2M15 13v2"/></svg></div>
-        <h3>KI nutzen</h3>
-        <p>Texte von KI-Tools bearbeiten lassen, ohne Klardaten.</p>
+        <h3>Sekunden statt Stunden</h3>
+        <p>Kein Schwärzen von Hand, kein Übersehen.</p>
       </div>
       <div class="card">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></div>
@@ -325,6 +424,24 @@ footer .fhf img{height:22px}
         <h3>Umkehrbar</h3>
         <p>Mit Schlüsseldatei und Passwort zurück zum Original.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<section id="warum">
+  <div class="wrap">
+    <span class="eyebrow">Warum PseuDoc</span>
+    <p class="vp-big">Datenschutz, der nicht bremst, sondern <em>Türen öffnet.</em></p>
+    <div class="stats">
+      <div class="stat"><b>0 Bytes</b><span>verlassen Ihren Rechner</span></div>
+      <div class="stat"><b>3 Klicks</b><span>bis zur sicheren Datei</span></div>
+      <div class="stat"><b>256 Bit</b><span>AES-Verschlüsselung</span></div>
+      <div class="stat"><b>20+</b><span>Dateiformate</span></div>
+    </div>
+    <div class="vps">
+      <div class="vp"><h3>KI ohne schlechtes Gewissen</h3><p>Nutzen Sie die besten KI-Tools, ohne Kundendaten preiszugeben.</p></div>
+      <div class="vp"><h3>Teilen ohne Bauchschmerzen</h3><p>Gutachter, Berater, Kollegen: Jeder bekommt, was er braucht, und nicht mehr.</p></div>
+      <div class="vp"><h3>Aus [PERSON-1] wird wieder Frau Schneider</h3><p>Mit Schlüssel und Passwort jederzeit umkehrbar.</p></div>
     </div>
   </div>
 </section>
@@ -385,6 +502,87 @@ footer .fhf img{height:22px}
         <h3>Gründlich</h3><p>Echte PDF-Schwärzung, Metadaten entfernt, Prüflauf danach.</p>
       </div>
     </div>
+    <details class="tech" id="technik">
+      <summary><span>Für Informatiker: So funktioniert PseuDoc technisch<small>Architektur, Erkennung, Verschlüsselung</small></span></summary>
+      <div class="tech-body">
+        <div class="pipe"><span>read_document</span><i>→</i><span>detect</span><i>→</i><span>build_entities</span><i>→</i><span>Replacer</span><i>→</i><span>write_document</span><i>→</i><span>Prüflauf</span><i>→</i><span>.pseudokey</span></div>
+        <div class="tgrid">
+          <div>
+            <h4>Stack</h4>
+            <p>Python-Desktop-App, Oberfläche über <code>pywebview</code> im nativen Fenster, ohne lokalen Server. <code>lxml</code> für Office/ODF, <code>PyMuPDF</code> für PDF, <code>cryptography</code> für den Schlüssel. Kein Netzwerkcode, keine Telemetrie, keine Modelle.</p>
+          </div>
+          <div>
+            <h4>Erkennung (regelbasiert)</h4>
+            <ul>
+              <li>Regex plus Validatoren: IBAN (Mod 97), Kreditkarte (Luhn), Steuer-ID (Prüfziffer)</li>
+              <li>Namen über Vornamen-Wörterbücher, Titel, Formular-Labels, Anreden, Grußformeln</li>
+              <li>Struktur-Hinweise, z. B. Tabellenzellen unter einer Spalte „Nachname“</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Entitäten &amp; Pseudonyme</h4>
+            <p>Treffer werden zu Entitäten gruppiert, sodass Schreibvarianten derselben Person dasselbe Pseudonym <code>[KATEGORIE-n]</code> bekommen. Direkte Identifikatoren nach Art. 4 Nr. 5 DSGVO sind als „empfohlen“ vorausgewählt.</p>
+          </div>
+          <div>
+            <h4>Ersetzung über Formatierungs-Runs</h4>
+            <p>Eine kompilierte Regex aus allen Treffern, längste zuerst, mit Wortgrenzen <code>(?&lt;!\w)…(?!\w)</code>. Word zerlegt Text in Runs („Max Mus“ | „termann“). Gematcht wird deshalb auf dem zusammengesetzten Absatz, das Pseudonym landet im Run, in dem der Treffer beginnt. Die Formatierung bleibt erhalten.</p>
+          </div>
+          <div>
+            <h4>Formate</h4>
+            <p>OOXML inklusive Kopf-/Fußzeilen, Fußnoten, Kommentaren, Textfeldern, Diagrammen, Sprechernotizen, Änderungsverfolgung, Hyperlinks, Alt-Texten und rekursiv eingebetteten Office-Dateien. Dazu ODF und E-Mail (Header und Teile). <code>.doc</code>/<code>.rtf</code> werden offline nach <code>.docx</code> konvertiert.</p>
+          </div>
+          <div>
+            <h4>PDF: echte Schwärzung</h4>
+            <p>Treffer werden auf der Textebene zeilenweise mit Geometrie gesucht, als Redaction-Annotationen gesetzt und mit <code>apply_redactions</code> angewendet. Der Originaltext ist danach physisch entfernt, das Pseudonym wird neu gesetzt.</p>
+          </div>
+          <div>
+            <h4>Metadaten</h4>
+            <p>Autor- und Dokumenteigenschaften, Vorschaubilder (<code>docProps/thumbnail</code>), PDF-Metadaten und XMP werden entfernt. Auch der Dateiname wird pseudonymisiert.</p>
+          </div>
+          <div>
+            <h4>Schlüsseldatei</h4>
+            <p>Die Zuordnung Original ↔ Pseudonym als JSON, verschlüsselt mit AES-256-GCM. Der Schlüssel wird per scrypt (N = 2¹⁵, r = 8, p = 1) mit zufälligem 16-Byte-Salt und 96-Bit-Nonce abgeleitet, der Datei-Header dient als AAD. Dateirechte <code>0600</code>.</p>
+          </div>
+          <div>
+            <h4>Prüflauf</h4>
+            <p>Nach dem Speichern wird die Ausgabedatei neu eingelesen und auf jeden ersetzten Originalstring geprüft. Restfunde stehen im Protokoll, das selbst keine personenbezogenen Daten enthält.</p>
+          </div>
+          <div>
+            <h4>Wiederherstellung</h4>
+            <p>Die Schlüsseldatei liefert das umgekehrte Mapping. Dieselbe Schreib-Pipeline wendet es auf jede unterstützte Datei an, also auch auf eine gespeicherte KI-Antwort mit <code>[PERSON-1]</code>.</p>
+          </div>
+        </div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section id="preise" style="background:var(--soft)">
+  <div class="wrap">
+    <div class="head" style="margin-inline:auto;text-align:center;justify-items:center">
+      <span class="eyebrow">Preise</span>
+      <h2>Einfach. Fair. Transparent.</h2>
+    </div>
+    <div class="prices">
+      <div class="price">
+        <h3>Privat</h3>
+        <p class="sub">Für Einzelpersonen</p>
+        <div class="amount"><b>3,99 €</b><span>/ Monat</span></div>
+        <span class="trial">Erster Monat kostenlos</span>
+        <ul><li>Alle Funktionen</li><li>Windows oder macOS</li><li>Rechtsklick-Menü</li></ul>
+        <a class="btn btn-primary js-contact" data-plan="Privat (Testmonat)" href="#kontakt">Testmonat anfragen</a>
+      </div>
+      <div class="price ent">
+        <span class="tag">Für Unternehmen</span>
+        <h3>Enterprise</h3>
+        <p class="sub">Für die ganze Firma</p>
+        <div class="amount"><b>49,99 €</b><span>/ Monat</span></div>
+        <span class="trial">Unbegrenzt viele Mitarbeitende</span>
+        <ul><li>Alle Funktionen</li><li>Windows und macOS gemischt</li><li>Ein Vertrag für alle</li></ul>
+        <a class="btn btn-primary js-contact" data-plan="Enterprise" href="#kontakt">Enterprise anfragen</a>
+      </div>
+    </div>
+    <p class="price-note">Geplante Preise. PseuDoc ist ein studentisches Projekt der FH Münster.</p>
   </div>
 </section>
 
@@ -400,6 +598,10 @@ footer .fhf img{height:22px}
         <p>Nein, Pseudonymisierung: Mit der Schlüsseldatei lässt sich das Original wiederherstellen, ohne sie nicht.</p>
       </details>
       <details>
+        <summary>Darf ich pseudonymisierte Texte in ChatGPT nutzen?</summary>
+        <p>Darum geht es: Die KI sieht nur Pseudonyme wie [PERSON-1]. Prüfen Sie trotzdem, ob indirekte Hinweise (seltene Orte, Ereignisse) eine Person erkennbar machen.</p>
+      </details>
+      <details>
         <summary>Braucht PseuDoc Internet?</summary>
         <p>Nein. Alles läuft lokal auf Ihrem Rechner.</p>
       </details>
@@ -409,7 +611,7 @@ footer .fhf img{height:22px}
       </details>
       <details>
         <summary>Wie bekomme ich PseuDoc?</summary>
-        <p>Schreiben Sie uns eine E-Mail mit Ihrem Betriebssystem (Windows oder macOS). Wir schicken Ihnen den passenden Download.</p>
+        <p>Schreiben Sie uns eine E-Mail mit Ihrem Betriebssystem (Windows oder macOS). Wir schicken Ihnen den passenden Download. Privatpersonen testen den ersten Monat kostenlos.</p>
       </details>
     </div>
   </div>
@@ -445,7 +647,7 @@ const CONTACTS = ["ls987351@fh-muenster.de","es147790@fh-muenster.de","tr916941@
 {
   const subject = encodeURIComponent("Download-Anfrage PseuDoc");
   const body = encodeURIComponent("Hallo,\n\nich interessiere mich für PseuDoc und möchte den Download erhalten.\n\nMein Betriebssystem (bitte angeben): Windows / macOS\n\nViele Grüße\n");
-  document.querySelectorAll(".js-contact").forEach(a => a.href = `mailto:${CONTACTS.join(",")}?subject=${subject}&body=${body}`);
+  document.querySelectorAll(".js-contact").forEach(a => { const s = a.dataset.plan ? encodeURIComponent("Anfrage PseuDoc – " + a.dataset.plan) : subject; a.href = `mailto:${CONTACTS.join(",")}?subject=${s}&body=${body}`; });
 }
 
 // Vorher/Nachher
