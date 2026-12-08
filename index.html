@@ -186,6 +186,31 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;justify-content:space-bet
 footer nav{display:flex;gap:22px}
 footer a{text-decoration:none}
 footer a:hover{color:var(--ink)}
+/* --- v2 --- */
+.nav .sep{width:1px;height:26px;background:rgba(255,255,255,.18)}
+.fh-nav{height:20px;display:block}
+.video-sec{background:var(--soft);padding-top:clamp(56px,7vw,88px)}
+.team-sec{padding:clamp(56px,7vw,88px) 0}
+.team-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px;margin-bottom:36px}
+.team-head h2{margin-top:10px}
+.fh-badge{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:14.5px}
+.fh-badge img{height:26px}
+.members{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+@media (max-width:960px){.members{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:560px){.members{grid-template-columns:repeat(2,1fr)}}
+.m{display:grid;justify-items:center;align-content:start;text-align:center;gap:4px;padding:24px 12px 20px;border:1px solid var(--line);border-radius:var(--r);
+  text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s,box-shadow .15s}
+.m:hover{border-color:var(--brand);transform:translateY(-2px);box-shadow:var(--shadow)}
+.m img{width:104px;height:104px;border-radius:50%;object-fit:cover;margin-bottom:12px;background:var(--soft)}
+.m strong{font-size:16.5px}
+.m span{font-size:13px;color:var(--brand);word-break:break-all}
+.feats.two{grid-template-columns:repeat(3,1fr)}
+@media (max-width:860px){.feats.two{grid-template-columns:1fr}}
+.os{display:flex;gap:8px;margin-top:18px}
+.os span{padding:6px 14px;border-radius:99px;border:1px solid rgba(255,255,255,.25);font-size:14px;font-weight:600;color:#fff}
+footer .fhf{display:flex;align-items:center;gap:12px}
+footer .fhf img{height:22px}
+@media (max-width:560px){.nav .sep,.fh-nav{display:none}}
 </style>
 </head>
 <body>
@@ -193,10 +218,12 @@ footer a:hover{color:var(--ink)}
 <header class="nav">
   <div class="wrap">
     <a class="logo" href="#top"><img src="assets/logo.svg" alt="" width="32" height="32">PseuDoc</a>
+    <span class="sep" aria-hidden="true"></span>
+    <img class="fh-nav" src="assets/fh-muenster.svg" alt="FH Münster" height="20">
     <ul>
+      <li><a href="#team">Team</a></li>
       <li><a href="#video">Video</a></li>
       <li><a href="#so-gehts">So geht’s</a></li>
-      <li><a href="#sicherheit">Sicherheit</a></li>
       <li><a href="#faq">FAQ</a></li>
     </ul>
     <a class="btn btn-primary js-contact" href="#kontakt">Download anfragen</a>
@@ -210,12 +237,11 @@ footer a:hover{color:var(--ink)}
       <div class="pillrow">
         <span class="pill"><b>●</b> 100 % offline</span>
         <span class="pill">Keine Cloud · keine KI</span>
-        <span class="pill">DSGVO Art. 4 Nr. 5</span>
+        <span class="pill">DSGVO-konform</span>
         <span class="pill">Mac &amp; Windows</span>
-        <span class="pill">Studentisches Projekt · FH Münster</span>
       </div>
       <h1>Personenbezogene Daten raus.<br><em>Dokument bleibt nutzbar.</em></h1>
-      <p class="lead">PseuDoc ersetzt Namen, Adressen, IBANs und andere personenbezogene Daten in Ihren Dokumenten durch Pseudonyme. Direkt auf Ihrem Rechner, ohne dass ein einziges Byte Ihr Gerät verlässt.</p>
+      <p class="lead">PseuDoc ersetzt Namen, Adressen, IBANs &amp; Co. durch Pseudonyme, direkt auf Ihrem Rechner.</p>
       <div class="cta-row" style="margin-top:34px">
         <a class="btn btn-primary js-contact" href="#kontakt">Download anfragen</a>
         <a class="btn btn-ghost" href="#video"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Video ansehen</a>
@@ -243,95 +269,97 @@ footer a:hover{color:var(--ink)}
   </div>
 </section>
 
+<section class="team-sec" id="team">
+  <div class="wrap">
+    <div class="team-head">
+      <div>
+        <span class="eyebrow">Ihre Ansprechpartner</span>
+        <h2>Fragen? Schreiben Sie uns.</h2>
+      </div>
+      <div class="fh-badge"><img src="assets/fh-muenster.svg" alt="FH Münster" height="26"><span>Studentisches Projekt</span></div>
+    </div>
+    <div class="members">
+      <a class="m" href="mailto:lh207850@fh-muenster.de"><img src="assets/team/lh.jpg" alt="" width="104" height="104"><strong>Linus Heinrich</strong><span>lh207850@fh-muenster.de</span></a>
+      <a class="m" href="mailto:ls987351@fh-muenster.de"><img src="assets/team/ls.jpg" alt="" width="104" height="104"><strong>Leo Schembecker</strong><span>ls987351@fh-muenster.de</span></a>
+      <a class="m" href="mailto:tr916941@fh-muenster.de"><img src="assets/team/tr.jpg" alt="" width="104" height="104"><strong>Thilo Reinermann</strong><span>tr916941@fh-muenster.de</span></a>
+      <a class="m" href="mailto:es147790@fh-muenster.de"><img src="assets/team/es.jpg" alt="" width="104" height="104"><strong>Elisa Süsselbeck</strong><span>es147790@fh-muenster.de</span></a>
+      <a class="m" href="mailto:jl693851@fh-muenster.de"><img src="assets/team/jl.jpg" alt="" width="104" height="104"><strong>Jan Lippinghof</strong><span>jl693851@fh-muenster.de</span></a>
+    </div>
+  </div>
+</section>
+
 <section class="video-sec" id="video" aria-label="Produktvideo">
   <div class="wrap">
-    <!-- VIDEO EINBINDEN: data-youtube="VIDEO-ID" (z. B. dQw4w9WgXcQ) ODER data-mp4="assets/pseudoc.mp4" setzen. -->
+    <!-- VIDEO EINBINDEN: data-youtube="VIDEO-ID" ODER data-mp4="assets/pseudoc.mp4" setzen. -->
     <div class="video" id="player" data-youtube="" data-mp4="">
       <div class="video-ph">
         <button type="button" id="play-btn" aria-label="Video abspielen">
           <span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
           <strong id="ph-title">PseuDoc in 60 Sekunden</strong>
-          <small id="ph-note">Das Video wird gerade fertiggestellt und erscheint hier in Kürze.</small>
+          <small id="ph-note">Das Video erscheint hier in Kürze.</small>
         </button>
       </div>
     </div>
-    <p class="video-cap">Vom Originaldokument zur weitergabefähigen Datei: in wenigen Klicks.</p>
   </div>
 </section>
 
-<section id="problem" style="background:var(--soft);padding-top:24px">
+<section id="problem">
   <div class="wrap">
     <div class="head">
-      <span class="eyebrow">Das Problem</span>
-      <h2>Dokumente müssen raus. Die Daten darin nicht.</h2>
-      <p class="lead">Ob an externe Dienstleister, ins KI-Tool oder an Kolleginnen und Kollegen: Jede Weitergabe mit Klardaten ist ein Datenschutzrisiko. Von Hand schwärzen dauert ewig und übersieht schnell etwas.</p>
+      <span class="eyebrow">Wofür</span>
+      <h2>Dokumente müssen raus. Die Daten nicht.</h2>
     </div>
     <div class="grid3">
       <div class="card">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2M20 14h2M9 13v2M15 13v2"/></svg></div>
-        <h3>KI nutzen, ohne Klardaten</h3>
-        <p>Verträge zusammenfassen oder Texte überarbeiten lassen, nachdem Namen und Kontodaten durch Pseudonyme ersetzt sind.</p>
+        <h3>KI nutzen</h3>
+        <p>Texte von KI-Tools bearbeiten lassen, ohne Klardaten.</p>
       </div>
       <div class="card">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></div>
         <h3>Sicher weitergeben</h3>
-        <p>Akten an Gutachter, Berater oder Studierende schicken, ohne dass Rückschlüsse auf echte Personen möglich sind.</p>
+        <p>Unterlagen an Dritte schicken, ohne Personen preiszugeben.</p>
       </div>
       <div class="card">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></div>
-        <h3>Jederzeit umkehrbar</h3>
-        <p>Mit Schlüsseldatei und Passwort machen Sie die Pseudonymisierung später wieder rückgängig, zum Beispiel für die Antwort auf die Auswertung.</p>
+        <h3>Umkehrbar</h3>
+        <p>Mit Schlüsseldatei und Passwort zurück zum Original.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section id="so-gehts">
+<section id="so-gehts" style="background:var(--soft)">
   <div class="wrap">
     <div class="head">
       <span class="eyebrow">So geht’s</span>
-      <h2>Drei Schritte. Kein Fachwissen nötig.</h2>
+      <h2>Drei Schritte.</h2>
     </div>
     <div class="steps">
-      <div class="step">
-        <h3>Datei hineinziehen</h3>
-        <p>Dokument ins Fenster ziehen oder per Rechtsklick im Finder bzw. Explorer „Mit PseuDoc pseudonymisieren“ wählen.</p>
-      </div>
-      <div class="step">
-        <h3>Treffer prüfen</h3>
-        <p>PseuDoc markiert alle gefundenen Personenbezüge. Was für die DSGVO zwingend ist, ist als <b>★ empfohlen</b> vorausgewählt. Eigene Begriffe lassen sich ergänzen.</p>
-      </div>
-      <div class="step">
-        <h3>Speichern &amp; weitergeben</h3>
-        <p>Sie erhalten das pseudonymisierte Dokument im Originalformat und, auf Wunsch, eine verschlüsselte Schlüsseldatei sowie ein Protokoll.</p>
-      </div>
+      <div class="step" style="background:#fff"><h3>Datei reinziehen</h3><p>Oder per Rechtsklick im Finder bzw. Explorer.</p></div>
+      <div class="step" style="background:#fff"><h3>Treffer prüfen</h3><p>Empfohlene Angaben sind schon ausgewählt.</p></div>
+      <div class="step" style="background:#fff"><h3>Speichern</h3><p>Im Originalformat, mit verschlüsselter Schlüsseldatei.</p></div>
     </div>
-    <p class="note"><b>Konsistent:</b> Dieselbe Person heißt im ganzen Dokument immer gleich, also überall <code>[PERSON-1]</code>. So bleiben Zusammenhänge lesbar und Auswertungen sinnvoll.</p>
   </div>
 </section>
 
-<section style="background:var(--soft)">
+<section>
   <div class="wrap split">
     <div>
-      <span class="eyebrow">Was erkannt wird</span>
-      <h2 style="margin-top:14px">Regelbasiert. Mit Prüfziffern.</h2>
-      <p class="lead" style="margin-top:14px">Kein Raten durch ein Sprachmodell: PseuDoc erkennt Personenbezüge über Wörterbücher, Formularlogik und mathematische Prüfverfahren. Das Ergebnis ist nachvollziehbar und wiederholbar.</p>
+      <span class="eyebrow">Erkennt</span>
+      <h2 style="margin-top:14px">Regelbasiert, mit Prüfziffern.</h2>
       <div class="chips">
-        <span class="chip star">Namen</span><span class="chip star">Anschriften</span><span class="chip star">E-Mail</span>
-        <span class="chip star">Telefon</span><span class="chip star">IBAN</span><span class="chip star">Kreditkarten</span>
-        <span class="chip star">Steuer-ID</span><span class="chip star">Sozialversicherungsnr.</span><span class="chip star">Geburtsdaten</span>
-        <span class="chip">Kunden- &amp; Vertragsnummern</span><span class="chip">IP-Adressen</span><span class="chip">Firmennamen</span><span class="chip">Eigene Begriffe</span>
-        <small>★ = direkter Personenbezug, für eine Pseudonymisierung nach DSGVO empfohlen</small>
+        <span class="chip">Namen</span><span class="chip">Adressen</span><span class="chip">E-Mail</span><span class="chip">Telefon</span>
+        <span class="chip">IBAN</span><span class="chip">Kreditkarten</span><span class="chip">Steuer-ID</span><span class="chip">Geburtsdaten</span>
+        <span class="chip">Kundennummern</span><span class="chip">Eigene Begriffe</span>
       </div>
     </div>
     <div>
-      <span class="eyebrow">Unterstützte Formate</span>
-      <h2 style="margin-top:14px">Ihre Dateien, Ihr Format.</h2>
-      <p class="lead" style="margin-top:14px">Das Ergebnis behält Layout, Formatierung und Dateityp. Eine Word-Datei bleibt eine Word-Datei.</p>
+      <span class="eyebrow">Formate</span>
+      <h2 style="margin-top:14px">Layout bleibt erhalten.</h2>
       <div class="chips">
         <span class="chip">Word</span><span class="chip">Excel</span><span class="chip">PowerPoint</span><span class="chip">PDF</span>
-        <span class="chip">OpenDocument</span><span class="chip">RTF &amp; .doc</span><span class="chip">Text &amp; Markdown</span>
-        <span class="chip">CSV</span><span class="chip">JSON &amp; XML</span><span class="chip">HTML</span><span class="chip">E-Mail (.eml)</span>
+        <span class="chip">OpenDocument</span><span class="chip">Text &amp; CSV</span><span class="chip">E-Mail</span>
       </div>
     </div>
   </div>
@@ -340,61 +368,27 @@ footer a:hover{color:var(--ink)}
 <section class="dark" id="sicherheit">
   <div class="wrap">
     <div class="head">
-      <span class="eyebrow">Sicherheit &amp; DSGVO</span>
-      <h2>Gebaut für den Ernstfall, nicht für die Demo.</h2>
-      <p class="lead">Pseudonymisierung nach Art. 4 Nr. 5 DSGVO verlangt mehr als Suchen und Ersetzen. PseuDoc deckt die technischen Anforderungen ab.</p>
+      <span class="eyebrow">Sicherheit</span>
+      <h2>Ihre Daten bleiben bei Ihnen.</h2>
     </div>
-    <div class="feats">
+    <div class="feats two">
       <div class="feat">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l20 20M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 5.2-2.8M19 13a10 10 0 0 0-2.3-1.7M2 8.8a15 15 0 0 1 4.2-2.6M22 8.8A15 15 0 0 0 10.7 5M12 20h.01"/></svg>
-        <h3>Komplett offline</h3>
-        <p>Keine Netzwerkzugriffe, keine Cloud, keine KI-Modelle.</p>
+        <h3>Komplett offline</h3><p>Kein Internet, keine Cloud, keine KI.</p>
       </div>
       <div class="feat">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-        <h3>Verschlüsselte Schlüsseldatei</h3>
-        <p>Die Zuordnung liegt getrennt, mit AES-256-GCM und Passwort geschützt. Ohne sie ist keine Rückführung möglich.</p>
-      </div>
-      <div class="feat">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15h6"/></svg>
-        <h3>Echte PDF-Schwärzung</h3>
-        <p>Text wird aus dem PDF entfernt, nicht nur schwarz überdeckt. Niemand kann ihn darunter herauskopieren.</p>
-      </div>
-      <div class="feat">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7h-9M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg>
-        <h3>Metadaten bereinigt</h3>
-        <p>Autor, Firmenname, Vorschaubilder und Bearbeitungsspuren werden aus der Datei entfernt.</p>
+        <h3>AES-256-Schlüssel</h3><p>Zuordnung getrennt und mit Passwort geschützt.</p>
       </div>
       <div class="feat">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="M22 4 12 14l-3-3"/></svg>
-        <h3>Prüflauf nach dem Speichern</h3>
-        <p>PseuDoc liest die fertige Datei erneut ein und prüft, dass keine der ersetzten Angaben übrig geblieben ist.</p>
-      </div>
-      <div class="feat">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-        <h3>Protokoll für die Doku</h3>
-        <p>Ein Protokoll ohne personenbezogene Daten belegt, was wann ersetzt wurde. Gut für Ihre Verfahrensdokumentation.</p>
+        <h3>Gründlich</h3><p>Echte PDF-Schwärzung, Metadaten entfernt, Prüflauf danach.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section>
-  <div class="wrap">
-    <div class="head">
-      <span class="eyebrow">Für wen</span>
-      <h2>Überall, wo sensible Dokumente den Schreibtisch verlassen.</h2>
-    </div>
-    <div class="aud">
-      <div><strong>Personalabteilungen</strong><span>Bewerbungen, Zeugnisse und Personalakten für Abstimmungen und KI-Tools aufbereiten.</span></div>
-      <div><strong>Kanzleien &amp; Steuerberatung</strong><span>Schriftsätze und Mandantenunterlagen anonym an Dritte geben.</span></div>
-      <div><strong>Gesundheitswesen</strong><span>Befunde und Berichte für Fallbesprechungen oder Gutachten freigeben.</span></div>
-      <div><strong>Forschung &amp; Lehre</strong><span>Interviews, Fragebögen und Fallstudien datenschutzkonform auswerten.</span></div>
-    </div>
-  </div>
-</section>
-
-<section id="faq" style="background:var(--soft)">
+<section id="faq">
   <div class="wrap">
     <div class="head">
       <span class="eyebrow">FAQ</span>
@@ -402,49 +396,34 @@ footer a:hover{color:var(--ink)}
     </div>
     <div class="faq">
       <details>
-        <summary>Ist Pseudonymisierung dasselbe wie Anonymisierung?</summary>
-        <p>Nein. Pseudonymisierte Daten lassen sich mit der getrennt aufbewahrten Schlüsseldatei wieder zuordnen und bleiben deshalb personenbezogene Daten im Sinne der DSGVO. Das Risiko bei Weitergabe sinkt aber deutlich (Art. 25, Art. 32 DSGVO). Wenn Sie keine Schlüsseldatei erstellen, gibt es keine Rückführung durch PseuDoc.</p>
+        <summary>Ist das Anonymisierung?</summary>
+        <p>Nein, Pseudonymisierung: Mit der Schlüsseldatei lässt sich das Original wiederherstellen, ohne sie nicht.</p>
       </details>
       <details>
-        <summary>Braucht PseuDoc eine Internetverbindung?</summary>
-        <p>Nein. PseuDoc arbeitet vollständig auf Ihrem Rechner. Dokumente, Treffer und Schlüssel verlassen Ihr Gerät nicht. Temporäre Dateien werden beim Beenden gelöscht.</p>
+        <summary>Braucht PseuDoc Internet?</summary>
+        <p>Nein. Alles läuft lokal auf Ihrem Rechner.</p>
       </details>
       <details>
-        <summary>Wird dafür künstliche Intelligenz eingesetzt?</summary>
-        <p>Nein. Die Erkennung ist regelbasiert: Wörterbücher, Muster und Prüfziffern, etwa für IBAN, Kreditkarten und Steuer-ID. Dadurch ist das Ergebnis nachvollziehbar und bei jedem Lauf gleich.</p>
-      </details>
-      <details>
-        <summary>Auf welchen Systemen läuft PseuDoc?</summary>
-        <p>Auf macOS und Windows. Auf beiden Systemen gibt es zusätzlich einen Eintrag im Rechtsklick-Menü, damit Sie Dateien direkt aus dem Finder bzw. Explorer pseudonymisieren können.</p>
+        <summary>Auf welchen Systemen läuft es?</summary>
+        <p>Windows und macOS.</p>
       </details>
       <details>
         <summary>Wie bekomme ich PseuDoc?</summary>
-        <p>Schreiben Sie uns eine E-Mail (Adressen unten) und nennen Sie dabei unbedingt Ihr Betriebssystem: <b>Windows</b> oder <b>macOS</b>. Wir schicken Ihnen dann den passenden Download.</p>
+        <p>Schreiben Sie uns eine E-Mail mit Ihrem Betriebssystem (Windows oder macOS). Wir schicken Ihnen den passenden Download.</p>
       </details>
     </div>
   </div>
 </section>
 
-<section id="kontakt" style="padding-top:clamp(64px,8vw,96px)">
+<section id="kontakt" style="padding-top:0">
   <div class="wrap">
     <div class="final">
       <div>
-        <h2>PseuDoc ausprobieren?</h2>
-        <p>Schreiben Sie uns eine E-Mail. Wichtig: Nennen Sie Ihr <b style="color:#fff">Betriebssystem</b>, damit wir Ihnen den passenden Download schicken.</p>
+        <h2>PseuDoc anfordern</h2>
+        <p>Schreiben Sie uns, welches <b style="color:#fff">Betriebssystem</b> Sie nutzen. Wir schicken Ihnen den Download.</p>
         <div class="os"><span>Windows</span><span>macOS</span></div>
       </div>
       <a class="btn btn-primary js-contact" href="#kontakt" style="font-size:17px;padding:16px 26px">Download anfragen</a>
-    </div>
-    <div class="team">
-      <p><b>Ansprechpartner:</b> Melden Sie sich gern bei einem von uns.</p>
-      <ul>
-        <li><a href="mailto:ls987351@fh-muenster.de">ls987351@fh-muenster.de</a></li>
-        <li><a href="mailto:es147790@fh-muenster.de">es147790@fh-muenster.de</a></li>
-        <li><a href="mailto:tr916941@fh-muenster.de">tr916941@fh-muenster.de</a></li>
-        <li><a href="mailto:jl693851@fh-muenster.de">jl693851@fh-muenster.de</a></li>
-        <li><a href="mailto:lh207850@fh-muenster.de">lh207850@fh-muenster.de</a></li>
-      </ul>
-      <p class="fh">PseuDoc ist ein studentisches Projekt an der FH Münster.</p>
     </div>
   </div>
 </section>
@@ -452,9 +431,9 @@ footer a:hover{color:var(--ink)}
 
 <footer>
   <div class="wrap">
-    <span>© 2026 PseuDoc · Ein studentisches Projekt der FH Münster</span>
+    <span class="fhf"><img src="assets/fh-muenster.svg" alt="FH Münster" height="22">© 2026 PseuDoc · Studentisches Projekt</span>
     <nav aria-label="Rechtliches">
-      <a href="#kontakt">Kontakt</a>
+      <a href="#team">Kontakt</a>
       <a href="datenschutz.html">Datenschutz</a>
     </nav>
   </div>
@@ -465,14 +444,7 @@ footer a:hover{color:var(--ink)}
 const CONTACTS = ["ls987351@fh-muenster.de","es147790@fh-muenster.de","tr916941@fh-muenster.de","jl693851@fh-muenster.de","lh207850@fh-muenster.de"];
 {
   const subject = encodeURIComponent("Download-Anfrage PseuDoc");
-  const body = encodeURIComponent("Hallo,
-
-ich interessiere mich für PseuDoc und möchte den Download erhalten.
-
-Mein Betriebssystem (bitte angeben): Windows / macOS
-
-Viele Grüße
-");
+  const body = encodeURIComponent("Hallo,\n\nich interessiere mich für PseuDoc und möchte den Download erhalten.\n\nMein Betriebssystem (bitte angeben): Windows / macOS\n\nViele Grüße\n");
   document.querySelectorAll(".js-contact").forEach(a => a.href = `mailto:${CONTACTS.join(",")}?subject=${subject}&body=${body}`);
 }
 
