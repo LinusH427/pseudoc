@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PseuDoc – Dokumente pseudonymisieren. Offline.</title>
+<meta name="description" content="PseuDoc ersetzt Namen, Adressen, IBANs und weitere personenbezogene Daten in Word, Excel, PowerPoint und PDF durch Pseudonyme – vollständig offline, ohne Cloud und ohne KI.">
+<meta property="og:title" content="PseuDoc – Dokumente pseudonymisieren. Offline.">
+<meta property="og:description" content="Personenbezogene Daten raus, Dokument bleibt nutzbar. 100 % lokal, DSGVO-konform nach Art. 4 Nr. 5.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0b1424">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<style>
+:root{
+  --navy:#0b1424; --navy-2:#13284f; --ink:#142033; --muted:#5d6b80; --line:#e2e7ef; --soft:#f4f6f9;
+  --brand:#1f5eff; --brand-2:#5b8cff; --mint:#7dffc4; --ok:#0f9d6b;
+  --r:18px; --shadow:0 1px 2px rgba(16,24,40,.06),0 12px 32px rgba(16,24,40,.08);
+  --w:1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;color:var(--ink);background:#fff;
+  font:17px/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable Text","Segoe UI","Helvetica Neue",Arial,sans-serif;
+  -webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{width:min(var(--w),100% - 40px);margin-inline:auto}
+h1,h2,h3{letter-spacing:-.02em;line-height:1.15;margin:0}
+h2{font-size:clamp(28px,3.6vw,42px)}
+h3{font-size:19px}
+p{margin:0}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--brand)}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--muted);max-width:62ch}
+section{padding:clamp(72px,10vw,120px) 0}
+.head{display:grid;gap:14px;margin-bottom:48px;max-width:720px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;border-radius:12px;padding:14px 22px;font-weight:650;text-decoration:none;
+  border:1px solid transparent;transition:transform .15s,background .15s,border-color .15s;font-size:16px;cursor:pointer}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+.btn-primary{background:var(--brand);color:#fff}
+.btn-primary:hover{background:#3b72ff}
+.btn-ghost{border-color:rgba(255,255,255,.22);color:#fff}
+.btn-ghost:hover{border-color:rgba(255,255,255,.5)}
+.btn svg{width:18px;height:18px}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:rgba(11,20,36,.86);backdrop-filter:saturate(1.4) blur(12px);
+  -webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid rgba(255,255,255,.06)}
+.nav .wrap{display:flex;align-items:center;gap:28px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:750;font-size:19px}
+.logo img{width:32px;height:32px}
+.nav ul{display:flex;gap:26px;list-style:none;margin:0 0 0 auto;padding:0}
+.nav ul a{color:#c9d4e6;text-decoration:none;font-size:15px;font-weight:500}
+.nav ul a:hover{color:#fff}
+.nav .btn{padding:9px 16px;font-size:14.5px}
+@media (max-width:860px){.nav ul{display:none}.nav .btn{margin-left:auto}}
+
+/* hero */
+.hero{background:radial-gradient(900px 500px at 85% 0%,rgba(31,94,255,.35),transparent 60%),
+  radial-gradient(700px 400px at 0% 100%,rgba(125,255,196,.08),transparent 60%),var(--navy);color:#fff;
+  padding:clamp(56px,8vw,104px) 0 clamp(72px,9vw,120px);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+@media (max-width:960px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.hero .wrap>*{min-width:0}
+@media (max-width:560px){.pd{white-space:normal}.doc{padding:22px 18px 20px}.doc-top{flex-wrap:wrap;gap:10px}}
+.pillrow{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.pill{font-size:13px;font-weight:600;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.08);color:#cfe0ff;
+  border:1px solid rgba(255,255,255,.08)}
+.pill b{color:var(--mint)}
+.hero h1{font-size:clamp(38px,5.6vw,64px);margin-bottom:22px}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--brand-2),var(--mint));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{color:#b4c2d9;margin-bottom:34px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px}
+
+/* before / after illustration */
+.doc{position:relative;background:#fff;color:var(--ink);border-radius:var(--r);padding:28px 28px 24px;box-shadow:0 30px 80px rgba(0,0,0,.45);
+  font-size:15.5px;line-height:1.75}
+.doc-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.doc-name{font-weight:650;font-size:14px;color:var(--muted);display:flex;gap:8px;align-items:center}
+.doc-name i{width:22px;height:26px;border-radius:4px;background:#2b579a;display:inline-block;position:relative}
+.doc-name i::after{content:"W";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font:700 12px/1 sans-serif}
+.toggle{display:flex;background:var(--soft);border-radius:10px;padding:3px}
+.toggle button{border:0;background:transparent;font:inherit;font-size:13px;font-weight:650;padding:6px 11px;border-radius:7px;color:var(--muted);cursor:pointer}
+.toggle button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.pd{border-radius:5px;padding:1px 4px;transition:background .3s,color .3s;white-space:nowrap}
+.doc[data-state="before"] .pd{background:#fde8e8;color:#a32727}
+.doc[data-state="after"] .pd{background:#e3f6ee;color:#0b6b48;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.9em}
+.doc-foot{margin-top:18px;display:flex;gap:10px;align-items:center;font-size:13px;color:var(--muted)}
+.doc-foot .dot{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.doc[data-state="before"] .doc-foot .dot{background:#d64545}
+.key{position:absolute;right:-18px;bottom:-26px;background:var(--navy-2);color:#fff;border-radius:14px;padding:12px 16px;
+  font-size:13px;display:flex;gap:10px;align-items:center;box-shadow:0 16px 40px rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.1);
+  transition:opacity .3s,transform .3s}
+.doc[data-state="before"] .key{opacity:0;transform:translateY(8px)}
+.key svg{width:20px;height:20px;color:var(--mint)}
+@media (max-width:560px){.key{right:8px}}
+
+/* video */
+.video-sec{background:linear-gradient(var(--navy) 0 38%,var(--soft) 38%);padding-top:0}
+.video{position:relative;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#0f1d36;box-shadow:0 30px 80px rgba(11,20,36,.35);
+  border:1px solid rgba(255,255,255,.08)}
+.video iframe,.video video{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#c9d4e6;padding:24px;
+  background:radial-gradient(600px 300px at 50% 40%,rgba(31,94,255,.35),transparent 70%)}
+.video-ph button{all:unset;cursor:pointer;display:grid;justify-items:center;gap:16px}
+.play{width:86px;height:86px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 10px 40px rgba(31,94,255,.5);transition:transform .2s}
+.video-ph button:hover .play{transform:scale(1.06)}
+.play svg{width:34px;height:34px;margin-left:5px;color:var(--brand)}
+.video-ph strong{color:#fff;font-size:20px}
+@media (max-width:640px){.video-ph small{display:none}.play{width:64px;height:64px}}
+.video-ph small{font-size:13px;max-width:46ch;color:#8fa0bb}
+.video-cap{text-align:center;color:var(--muted);margin-top:18px;font-size:15px}
+
+/* problem */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media (max-width:860px){.grid3{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px;box-shadow:var(--shadow)}
+.card .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:#e7eeff;color:var(--brand);margin-bottom:18px}
+.card .ic svg{width:24px;height:24px}
+.card h3{margin-bottom:8px}
+.card p{color:var(--muted);font-size:16px}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:s}
+@media (max-width:860px){.steps{grid-template-columns:1fr}}
+.step{position:relative;padding:30px 28px;border-radius:var(--r);background:var(--soft)}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;
+  background:var(--navy);color:var(--mint);font-weight:800;margin-bottom:18px}
+.step h3{margin-bottom:8px}
+.step p{color:var(--muted);font-size:16px}
+.note{margin-top:22px;padding:16px 20px;border-radius:14px;background:#e7eeff;color:#1b3a73;font-size:15.5px}
+
+/* detection */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+@media (max-width:860px){.split{grid-template-columns:1fr;gap:36px}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chip{padding:8px 14px;border-radius:99px;background:#fff;border:1px solid var(--line);font-size:15px;font-weight:550}
+.chip.star::before{content:"★ ";color:#e0a000}
+.chips small{width:100%;color:var(--muted);font-size:14px;margin-top:6px}
+
+/* security */
+.dark{background:var(--navy);color:#fff}
+.dark .lead{color:#b4c2d9}
+.dark .eyebrow{color:var(--mint)}
+.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.08);border-radius:var(--r);overflow:hidden}
+@media (max-width:860px){.feats{grid-template-columns:1fr}}
+.feat{background:var(--navy);padding:30px 28px}
+.feat svg{width:26px;height:26px;color:var(--mint);margin-bottom:16px}
+.feat h3{margin-bottom:8px}
+.feat p{color:#9fb0c9;font-size:16px}
+
+/* audience */
+.aud{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media (max-width:960px){.aud{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.aud{grid-template-columns:1fr}}
+.aud div{border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.aud strong{display:block;margin-bottom:6px;font-size:17px}
+.aud span{color:var(--muted);font-size:15px}
+
+/* faq */
+.faq{max-width:820px}
+details{border-bottom:1px solid var(--line);padding:20px 0}
+summary{cursor:pointer;font-weight:650;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:24px;line-height:1;color:var(--brand);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted);margin-top:12px;font-size:16.5px}
+
+/* final cta */
+.final{background:linear-gradient(135deg,#1b3a73,var(--navy));color:#fff;border-radius:28px;padding:clamp(40px,6vw,72px);
+  display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center}
+@media (max-width:860px){.final{grid-template-columns:1fr}}
+.final p{color:#b4c2d9;margin-top:12px;font-size:18px}
+
+.os{display:flex;gap:8px;margin-top:18px}
+.os span{padding:6px 14px;border-radius:99px;border:1px solid rgba(255,255,255,.25);font-size:14px;font-weight:600;color:#fff}
+.team{margin-top:28px;padding:28px clamp(24px,4vw,40px);border:1px solid var(--line);border-radius:var(--r)}
+.team ul{list-style:none;padding:0;margin:14px 0 18px;display:flex;flex-wrap:wrap;gap:8px}
+.team li a{display:inline-block;padding:8px 14px;border-radius:10px;background:var(--soft);text-decoration:none;font-size:15px;font-weight:550;color:var(--ink)}
+.team li a:hover{background:#e7eeff;color:var(--brand)}
+.team .fh{color:var(--muted);font-size:15px}
+footer{padding:40px 0 56px;color:var(--muted);font-size:14.5px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:28px}
+footer nav{display:flex;gap:22px}
+footer a{text-decoration:none}
+footer a:hover{color:var(--ink)}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top"><img src="assets/logo.svg" alt="" width="32" height="32">PseuDoc</a>
+    <ul>
+      <li><a href="#video">Video</a></li>
+      <li><a href="#so-gehts">So geht’s</a></li>
+      <li><a href="#sicherheit">Sicherheit</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <a class="btn btn-primary js-contact" href="#kontakt">Download anfragen</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="pillrow">
+        <span class="pill"><b>●</b> 100 % offline</span>
+        <span class="pill">Keine Cloud · keine KI</span>
+        <span class="pill">DSGVO Art. 4 Nr. 5</span>
+        <span class="pill">Mac &amp; Windows</span>
+        <span class="pill">Studentisches Projekt · FH Münster</span>
+      </div>
+      <h1>Personenbezogene Daten raus.<br><em>Dokument bleibt nutzbar.</em></h1>
+      <p class="lead">PseuDoc ersetzt Namen, Adressen, IBANs und andere personenbezogene Daten in Ihren Dokumenten durch Pseudonyme. Direkt auf Ihrem Rechner, ohne dass ein einziges Byte Ihr Gerät verlässt.</p>
+      <div class="cta-row" style="margin-top:34px">
+        <a class="btn btn-primary js-contact" href="#kontakt">Download anfragen</a>
+        <a class="btn btn-ghost" href="#video"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Video ansehen</a>
+      </div>
+    </div>
+
+    <figure class="doc" id="doc" data-state="after" aria-label="Beispiel: Dokument vor und nach der Pseudonymisierung" style="margin:0">
+      <div class="doc-top">
+        <span class="doc-name"><i aria-hidden="true"></i>Kündigung_Mitarbeiter.docx</span>
+        <div class="toggle" role="group" aria-label="Ansicht wählen">
+          <button type="button" data-v="before" aria-pressed="false">Vorher</button>
+          <button type="button" data-v="after" aria-pressed="true">Nachher</button>
+        </div>
+      </div>
+      <p>Sehr geehrte <span class="pd" data-b="Frau Anna Schneider" data-a="[PERSON-1]">[PERSON-1]</span>,</p>
+      <p>hiermit kündigen wir das Arbeitsverhältnis fristgerecht. Ihr Resturlaub wird mit dem letzten Gehalt auf Ihr Konto <span class="pd" data-b="DE89 3704 0044 0532 0130 00" data-a="[IBAN-1]">[IBAN-1]</span> ausgezahlt.</p>
+      <p>Rückfragen gerne an <span class="pd" data-b="m.weber@firma.de" data-a="[E-MAIL-1]">[E-MAIL-1]</span>.</p>
+      <p>Wohnanschrift: <span class="pd" data-b="Lindenstraße 14, 50674 Köln" data-a="[ADRESSE-1]">[ADRESSE-1]</span></p>
+      <div class="doc-foot"><span class="dot"></span><span id="doc-status">4 personenbezogene Angaben ersetzt</span></div>
+      <div class="key" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.3-9.3M17 6l3 3M14 9l2 2"/></svg>
+        <span>Schlüsseldatei getrennt gespeichert<br><span style="color:#8fa0bb">AES-256 · nur mit Passwort</span></span>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section class="video-sec" id="video" aria-label="Produktvideo">
+  <div class="wrap">
+    <!-- VIDEO EINBINDEN: data-youtube="VIDEO-ID" (z. B. dQw4w9WgXcQ) ODER data-mp4="assets/pseudoc.mp4" setzen. -->
+    <div class="video" id="player" data-youtube="" data-mp4="">
+      <div class="video-ph">
+        <button type="button" id="play-btn" aria-label="Video abspielen">
+          <span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+          <strong id="ph-title">PseuDoc in 60 Sekunden</strong>
+          <small id="ph-note">Das Video wird gerade fertiggestellt und erscheint hier in Kürze.</small>
+        </button>
+      </div>
+    </div>
+    <p class="video-cap">Vom Originaldokument zur weitergabefähigen Datei: in wenigen Klicks.</p>
+  </div>
+</section>
+
+<section id="problem" style="background:var(--soft);padding-top:24px">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Das Problem</span>
+      <h2>Dokumente müssen raus. Die Daten darin nicht.</h2>
+      <p class="lead">Ob an externe Dienstleister, ins KI-Tool oder an Kolleginnen und Kollegen: Jede Weitergabe mit Klardaten ist ein Datenschutzrisiko. Von Hand schwärzen dauert ewig und übersieht schnell etwas.</p>
+    </div>
+    <div class="grid3">
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2M20 14h2M9 13v2M15 13v2"/></svg></div>
+        <h3>KI nutzen, ohne Klardaten</h3>
+        <p>Verträge zusammenfassen oder Texte überarbeiten lassen, nachdem Namen und Kontodaten durch Pseudonyme ersetzt sind.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></div>
+        <h3>Sicher weitergeben</h3>
+        <p>Akten an Gutachter, Berater oder Studierende schicken, ohne dass Rückschlüsse auf echte Personen möglich sind.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></div>
+        <h3>Jederzeit umkehrbar</h3>
+        <p>Mit Schlüsseldatei und Passwort machen Sie die Pseudonymisierung später wieder rückgängig, zum Beispiel für die Antwort auf die Auswertung.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="so-gehts">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">So geht’s</span>
+      <h2>Drei Schritte. Kein Fachwissen nötig.</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <h3>Datei hineinziehen</h3>
+        <p>Dokument ins Fenster ziehen oder per Rechtsklick im Finder bzw. Explorer „Mit PseuDoc pseudonymisieren“ wählen.</p>
+      </div>
+      <div class="step">
+        <h3>Treffer prüfen</h3>
+        <p>PseuDoc markiert alle gefundenen Personenbezüge. Was für die DSGVO zwingend ist, ist als <b>★ empfohlen</b> vorausgewählt. Eigene Begriffe lassen sich ergänzen.</p>
+      </div>
+      <div class="step">
+        <h3>Speichern &amp; weitergeben</h3>
+        <p>Sie erhalten das pseudonymisierte Dokument im Originalformat und, auf Wunsch, eine verschlüsselte Schlüsseldatei sowie ein Protokoll.</p>
+      </div>
+    </div>
+    <p class="note"><b>Konsistent:</b> Dieselbe Person heißt im ganzen Dokument immer gleich, also überall <code>[PERSON-1]</code>. So bleiben Zusammenhänge lesbar und Auswertungen sinnvoll.</p>
+  </div>
+</section>
+
+<section style="background:var(--soft)">
+  <div class="wrap split">
+    <div>
+      <span class="eyebrow">Was erkannt wird</span>
+      <h2 style="margin-top:14px">Regelbasiert. Mit Prüfziffern.</h2>
+      <p class="lead" style="margin-top:14px">Kein Raten durch ein Sprachmodell: PseuDoc erkennt Personenbezüge über Wörterbücher, Formularlogik und mathematische Prüfverfahren. Das Ergebnis ist nachvollziehbar und wiederholbar.</p>
+      <div class="chips">
+        <span class="chip star">Namen</span><span class="chip star">Anschriften</span><span class="chip star">E-Mail</span>
+        <span class="chip star">Telefon</span><span class="chip star">IBAN</span><span class="chip star">Kreditkarten</span>
+        <span class="chip star">Steuer-ID</span><span class="chip star">Sozialversicherungsnr.</span><span class="chip star">Geburtsdaten</span>
+        <span class="chip">Kunden- &amp; Vertragsnummern</span><span class="chip">IP-Adressen</span><span class="chip">Firmennamen</span><span class="chip">Eigene Begriffe</span>
+        <small>★ = direkter Personenbezug, für eine Pseudonymisierung nach DSGVO empfohlen</small>
+      </div>
+    </div>
+    <div>
+      <span class="eyebrow">Unterstützte Formate</span>
+      <h2 style="margin-top:14px">Ihre Dateien, Ihr Format.</h2>
+      <p class="lead" style="margin-top:14px">Das Ergebnis behält Layout, Formatierung und Dateityp. Eine Word-Datei bleibt eine Word-Datei.</p>
+      <div class="chips">
+        <span class="chip">Word</span><span class="chip">Excel</span><span class="chip">PowerPoint</span><span class="chip">PDF</span>
+        <span class="chip">OpenDocument</span><span class="chip">RTF &amp; .doc</span><span class="chip">Text &amp; Markdown</span>
+        <span class="chip">CSV</span><span class="chip">JSON &amp; XML</span><span class="chip">HTML</span><span class="chip">E-Mail (.eml)</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="dark" id="sicherheit">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Sicherheit &amp; DSGVO</span>
+      <h2>Gebaut für den Ernstfall, nicht für die Demo.</h2>
+      <p class="lead">Pseudonymisierung nach Art. 4 Nr. 5 DSGVO verlangt mehr als Suchen und Ersetzen. PseuDoc deckt die technischen Anforderungen ab.</p>
+    </div>
+    <div class="feats">
+      <div class="feat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l20 20M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 5.2-2.8M19 13a10 10 0 0 0-2.3-1.7M2 8.8a15 15 0 0 1 4.2-2.6M22 8.8A15 15 0 0 0 10.7 5M12 20h.01"/></svg>
+        <h3>Komplett offline</h3>
+        <p>Keine Netzwerkzugriffe, keine Cloud, keine KI-Modelle.</p>
+      </div>
+      <div class="feat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <h3>Verschlüsselte Schlüsseldatei</h3>
+        <p>Die Zuordnung liegt getrennt, mit AES-256-GCM und Passwort geschützt. Ohne sie ist keine Rückführung möglich.</p>
+      </div>
+      <div class="feat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15h6"/></svg>
+        <h3>Echte PDF-Schwärzung</h3>
+        <p>Text wird aus dem PDF entfernt, nicht nur schwarz überdeckt. Niemand kann ihn darunter herauskopieren.</p>
+      </div>
+      <div class="feat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7h-9M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg>
+        <h3>Metadaten bereinigt</h3>
+        <p>Autor, Firmenname, Vorschaubilder und Bearbeitungsspuren werden aus der Datei entfernt.</p>
+      </div>
+      <div class="feat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="M22 4 12 14l-3-3"/></svg>
+        <h3>Prüflauf nach dem Speichern</h3>
+        <p>PseuDoc liest die fertige Datei erneut ein und prüft, dass keine der ersetzten Angaben übrig geblieben ist.</p>
+      </div>
+      <div class="feat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        <h3>Protokoll für die Doku</h3>
+        <p>Ein Protokoll ohne personenbezogene Daten belegt, was wann ersetzt wurde. Gut für Ihre Verfahrensdokumentation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Für wen</span>
+      <h2>Überall, wo sensible Dokumente den Schreibtisch verlassen.</h2>
+    </div>
+    <div class="aud">
+      <div><strong>Personalabteilungen</strong><span>Bewerbungen, Zeugnisse und Personalakten für Abstimmungen und KI-Tools aufbereiten.</span></div>
+      <div><strong>Kanzleien &amp; Steuerberatung</strong><span>Schriftsätze und Mandantenunterlagen anonym an Dritte geben.</span></div>
+      <div><strong>Gesundheitswesen</strong><span>Befunde und Berichte für Fallbesprechungen oder Gutachten freigeben.</span></div>
+      <div><strong>Forschung &amp; Lehre</strong><span>Interviews, Fragebögen und Fallstudien datenschutzkonform auswerten.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="background:var(--soft)">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">FAQ</span>
+      <h2>Häufige Fragen</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>Ist Pseudonymisierung dasselbe wie Anonymisierung?</summary>
+        <p>Nein. Pseudonymisierte Daten lassen sich mit der getrennt aufbewahrten Schlüsseldatei wieder zuordnen und bleiben deshalb personenbezogene Daten im Sinne der DSGVO. Das Risiko bei Weitergabe sinkt aber deutlich (Art. 25, Art. 32 DSGVO). Wenn Sie keine Schlüsseldatei erstellen, gibt es keine Rückführung durch PseuDoc.</p>
+      </details>
+      <details>
+        <summary>Braucht PseuDoc eine Internetverbindung?</summary>
+        <p>Nein. PseuDoc arbeitet vollständig auf Ihrem Rechner. Dokumente, Treffer und Schlüssel verlassen Ihr Gerät nicht. Temporäre Dateien werden beim Beenden gelöscht.</p>
+      </details>
+      <details>
+        <summary>Wird dafür künstliche Intelligenz eingesetzt?</summary>
+        <p>Nein. Die Erkennung ist regelbasiert: Wörterbücher, Muster und Prüfziffern, etwa für IBAN, Kreditkarten und Steuer-ID. Dadurch ist das Ergebnis nachvollziehbar und bei jedem Lauf gleich.</p>
+      </details>
+      <details>
+        <summary>Auf welchen Systemen läuft PseuDoc?</summary>
+        <p>Auf macOS und Windows. Auf beiden Systemen gibt es zusätzlich einen Eintrag im Rechtsklick-Menü, damit Sie Dateien direkt aus dem Finder bzw. Explorer pseudonymisieren können.</p>
+      </details>
+      <details>
+        <summary>Wie bekomme ich PseuDoc?</summary>
+        <p>Schreiben Sie uns eine E-Mail (Adressen unten) und nennen Sie dabei unbedingt Ihr Betriebssystem: <b>Windows</b> oder <b>macOS</b>. Wir schicken Ihnen dann den passenden Download.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="kontakt" style="padding-top:clamp(64px,8vw,96px)">
+  <div class="wrap">
+    <div class="final">
+      <div>
+        <h2>PseuDoc ausprobieren?</h2>
+        <p>Schreiben Sie uns eine E-Mail. Wichtig: Nennen Sie Ihr <b style="color:#fff">Betriebssystem</b>, damit wir Ihnen den passenden Download schicken.</p>
+        <div class="os"><span>Windows</span><span>macOS</span></div>
+      </div>
+      <a class="btn btn-primary js-contact" href="#kontakt" style="font-size:17px;padding:16px 26px">Download anfragen</a>
+    </div>
+    <div class="team">
+      <p><b>Ansprechpartner:</b> Melden Sie sich gern bei einem von uns.</p>
+      <ul>
+        <li><a href="mailto:ls987351@fh-muenster.de">ls987351@fh-muenster.de</a></li>
+        <li><a href="mailto:es147790@fh-muenster.de">es147790@fh-muenster.de</a></li>
+        <li><a href="mailto:tr916941@fh-muenster.de">tr916941@fh-muenster.de</a></li>
+        <li><a href="mailto:jl693851@fh-muenster.de">jl693851@fh-muenster.de</a></li>
+        <li><a href="mailto:lh207850@fh-muenster.de">lh207850@fh-muenster.de</a></li>
+      </ul>
+      <p class="fh">PseuDoc ist ein studentisches Projekt an der FH Münster.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 PseuDoc · Ein studentisches Projekt der FH Münster</span>
+    <nav aria-label="Rechtliches">
+      <a href="#kontakt">Kontakt</a>
+      <a href="datenschutz.html">Datenschutz</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+/* ===== Kontakt ===== */
+const CONTACTS = ["ls987351@fh-muenster.de","es147790@fh-muenster.de","tr916941@fh-muenster.de","jl693851@fh-muenster.de","lh207850@fh-muenster.de"];
+{
+  const subject = encodeURIComponent("Download-Anfrage PseuDoc");
+  const body = encodeURIComponent("Hallo,
+
+ich interessiere mich für PseuDoc und möchte den Download erhalten.
+
+Mein Betriebssystem (bitte angeben): Windows / macOS
+
+Viele Grüße
+");
+  document.querySelectorAll(".js-contact").forEach(a => a.href = `mailto:${CONTACTS.join(",")}?subject=${subject}&body=${body}`);
+}
+
+// Vorher/Nachher
+const doc = document.getElementById("doc");
+const status = document.getElementById("doc-status");
+let auto = true;
+function show(state){
+  doc.dataset.state = state;
+  doc.querySelectorAll(".toggle button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === state));
+  doc.querySelectorAll(".pd").forEach(s => s.textContent = state === "before" ? s.dataset.b : s.dataset.a);
+  status.textContent = state === "before" ? "4 personenbezogene Angaben gefunden" : "4 personenbezogene Angaben ersetzt";
+}
+doc.querySelectorAll(".toggle button").forEach(b => b.addEventListener("click", () => { auto = false; show(b.dataset.v); }));
+show("before");
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  setInterval(() => { if (auto) show(doc.dataset.state === "before" ? "after" : "before"); }, 3200);
+} else { show("after"); }
+
+// Video: lädt YouTube erst nach Klick (keine Daten an Dritte vor Einwilligung)
+const player = document.getElementById("player");
+const yt = player.dataset.youtube.trim(), mp4 = player.dataset.mp4.trim();
+if (yt) document.getElementById("ph-note").textContent = "Mit dem Klick wird das Video von YouTube (youtube-nocookie.com) geladen. Dabei werden Daten an Google übertragen.";
+else if (mp4) document.getElementById("ph-note").textContent = "";
+document.getElementById("play-btn").addEventListener("click", () => {
+  if (yt) {
+    player.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(yt)}?autoplay=1&rel=0" title="PseuDoc Produktvideo" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+  } else if (mp4) {
+    player.innerHTML = `<video src="${mp4}" controls autoplay playsinline></video>`;
+  }
+});
+</script>
+</body>
+</html>
