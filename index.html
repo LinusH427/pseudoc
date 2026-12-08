@@ -105,7 +105,7 @@
       <summary><div>Für Informatiker: Wie PseuDoc technisch funktioniert<span>Erkennung, Ersetzung, Formate</span></div></summary>
       <div class="tgrid">
         <div><h4>Stack</h4><p>Python, Oberfläche über <code>pywebview</code> ohne lokalen Server. <code>lxml</code> für Office/ODF, <code>PyMuPDF</code> für PDF. Kein Netzwerkcode, keine Telemetrie.</p></div>
-        <div><h4>Erkennung</h4><p>Regelbasiert: Regex mit Validatoren (IBAN Mod 97, Luhn, Steuer-ID-Prüfziffer), Vornamen-Wörterbücher, Titel, Anreden, Formular-Labels und Tabellenspalten wie „Nachname“.</p></div>
+        <div><h4>Erkennung</h4><p>Regelbasiert: Regex mit Validatoren (IBAN Mod 97, Luhn, Steuer-ID-Prüfziffer), Vornamen-Wörterbücher, Titel, Anreden, Formular-Labels und Tabellenspalten wie „Nachname“. Auf dem Mac zusätzlich die in macOS eingebaute Namenserkennung für Namen ohne Anrede – direkt auf dem Gerät, ohne Datenübertragung.</p></div>
         <div><h4>Pseudonyme</h4><p>Treffer werden zu Entitäten gruppiert. Schreibvarianten derselben Person bekommen dasselbe Pseudonym <code>[KATEGORIE-n]</code>.</p></div>
         <div><h4>Ersetzung über Runs</h4><p>Eine Regex aus allen Treffern, längste zuerst, mit Wortgrenzen. Gematcht wird auf dem ganzen Absatz, auch wenn Word einen Namen auf mehrere Runs verteilt. Die Formatierung bleibt.</p></div>
         <div><h4>Formate</h4><p>OOXML mit Kopf-/Fußzeilen, Kommentaren, Textfeldern, Diagrammen, Notizen, Änderungsverfolgung und eingebetteten Dateien. Dazu ODF, PDF, E-Mail, Text. <code>.doc</code>/<code>.rtf</code> werden offline konvertiert.</p></div>
