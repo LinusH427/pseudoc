@@ -137,7 +137,21 @@ section{padding:clamp(56px,8vw,96px) 0}
 .vslot{aspect-ratio:16/9;border:1.5px dashed #c4ccd9;border-radius:16px;display:grid;place-items:center;color:var(--muted);font-size:15px;overflow:hidden;background:#fff}
 .vslot video,.vslot iframe{width:100%;height:100%;border:0;display:block}
 .vslot.filled{border:0}
-.vslot button{all:unset;cursor:pointer;width:100%;height:100%;display:grid;place-items:center;background:var(--ink);color:#fff;font-weight:650}
+.vslot button:not(.vplay,.vsound){all:unset;cursor:pointer;width:100%;height:100%;display:grid;place-items:center;background:var(--ink);color:#fff;font-weight:650}
+
+.vslot.filled{position:relative;background:var(--surface)}
+.vplay,.vsound{position:absolute;border:0;cursor:pointer;font:inherit;color:#fff}
+.vplay[hidden]{display:none}
+.vplay{inset:0;width:100%;height:100%;padding:0 0 16px;background:transparent;display:grid;place-items:end center}
+.vplay span{width:60px;height:60px;border-radius:50%;background:var(--blue);display:grid;place-items:center;box-shadow:0 8px 24px rgba(15,26,46,.28);transition:background .15s}
+.vplay:hover span{background:var(--blue-ink)}
+.vplay svg{width:30px;height:30px;fill:currentColor}
+.vsound{top:12px;right:12px;min-height:40px;display:flex;align-items:center;gap:7px;padding:0 14px 0 11px;border-radius:999px;background:rgba(15,26,46,.82);font-size:14px;font-weight:650}
+.vsound:hover{background:var(--ink)}
+.vsound svg{width:20px;height:20px;fill:currentColor}
+.vsound .ln{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.vplay:focus-visible{outline-offset:-6px;border-radius:16px}
+@media (max-width:1000px){.vplay{padding-bottom:8px}.vplay span{width:44px;height:44px}.vplay svg{width:24px;height:24px}}
 
 /* benefits */
 .sec .sub{color:#b3c1d8}

@@ -25,11 +25,43 @@ if (swap) {
 }
 
 // ---- videos: a slot fills as soon as data-mp4 or data-youtube is set
+// mp4: poster + play button, nothing plays or loads before the click; separate button for sound on/off.
+const ICON = {
+  play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>',
+  on: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="ln" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>',
+  off: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="ln" d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg>',
+};
+function mountVideo(slot, mp4, title) {
+  slot.classList.add("filled");
+  slot.innerHTML = `<video src="${mp4}" poster="${mp4.replace(/\.mp4$/, ".jpg")}" width="1920" height="1080" playsinline preload="none" loading="lazy" aria-label="${title}"></video>
+    <button type="button" class="vplay" aria-label="${title} – ${EN ? "play" : "abspielen"}"><span>${ICON.play}</span></button>
+    <button type="button" class="vsound"></button>`;
+  const video = slot.querySelector("video"), play = slot.querySelector(".vplay"), sound = slot.querySelector(".vsound");
+  const label = () => {
+    const on = !video.muted && video.volume > 0;
+    sound.innerHTML = (on ? ICON.on : ICON.off) + `<span>${EN ? (on ? "Sound on" : "Sound off") : (on ? "Ton an" : "Ton aus")}</span>`;
+    sound.setAttribute("aria-label", `${title} – ${EN ? (on ? "turn sound off" : "turn sound on") : (on ? "Ton ausschalten" : "Ton einschalten")}`);
+  };
+  label();
+  play.addEventListener("click", () => { video.controls = true; video.play().catch(() => {}); video.focus(); });
+  sound.addEventListener("click", () => {
+    const on = !video.muted && video.volume > 0;
+    video.muted = on;
+    if (!on && video.volume === 0) video.volume = 1;
+  });
+  video.addEventListener("volumechange", label);
+  video.addEventListener("play", () => {
+    play.hidden = true;
+    video.controls = true;
+    document.querySelectorAll(".vslot video").forEach(v => { if (v !== video) v.pause(); });
+  });
+  // back to the poster at the end
+  video.addEventListener("ended", () => { video.controls = false; video.load(); play.hidden = false; });
+}
 document.querySelectorAll(".vslot").forEach(slot => {
   const mp4 = slot.dataset.mp4.trim(), yt = slot.dataset.youtube.trim(), title = slot.dataset.title;
   if (mp4) {
-    slot.classList.add("filled");
-    slot.innerHTML = `<video src="${mp4}" controls playsinline preload="metadata" title="${title}"></video>`;
+    mountVideo(slot, mp4, title);
   } else if (yt) {
     slot.classList.add("filled");
     slot.innerHTML = `<button type="button">${title} – ${EN ? "play (loads YouTube)" : "abspielen (lädt YouTube)"}</button>`;
