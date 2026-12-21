@@ -71,44 +71,59 @@ document.querySelectorAll(".vslot").forEach(slot => {
   }
 });
 
-// ---- AI animation: document appears, goes through PseuDoc, comes out pseudonymised, goes to the AI tools
+// ---- AI animation, there and back: the document goes through PseuDoc to the AI tools,
+// the AI's answer comes back with placeholders and PseuDoc puts the real data in again
 const stage = document.getElementById("stage");
 if (stage) {
-  const doc = stage.querySelector(".doc"), slot = stage.querySelector(".slot-doc"), box = stage.querySelector(".pbox");
+  const [doc, reply] = stage.querySelectorAll(".doc"), slot = stage.querySelector(".slot-doc"), box = stage.querySelector(".pbox");
   const chips = [...stage.querySelectorAll(".ais li")], list = stage.querySelector(".ais");
-  const fields = [...doc.querySelectorAll("[data-a]")];
-  fields.forEach(f => f.dataset.b = f.textContent);
+  const phases = [...document.querySelectorAll("#phases li")];
+  stage.querySelectorAll("[data-a]").forEach(f => f.dataset.b = f.textContent);
   const center = el => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
-  const go = (el, scale = 1, extra = [0, 0]) => {
-    const [bx, by] = center(slot), [tx, ty] = center(el);
-    doc.style.transform = `translate(${tx - bx + extra[0]}px, ${ty - by + extra[1]}px) scale(${scale})`;
+  const move = (d, x, y, scale) => {
+    const [bx, by] = center(slot);
+    d.style.transform = `translate(${x - bx}px, ${y - by}px) scale(${scale})`;
   };
-  const between = () => {
-    const [ax, ay] = center(box), [cx, cy] = center(list), [bx, by] = center(slot);
-    doc.style.transform = `translate(${(ax + cx) / 2 - bx}px, ${(ay + cy) / 2 - by}px) scale(.8)`;
+  const go = (d, el, scale) => move(d, ...center(el), scale);
+  const between = d => {
+    const [ax, ay] = center(box), [cx, cy] = center(list);
+    move(d, (ax + cx) / 2, (ay + cy) / 2, .8);
   };
-  const pseudo = on => fields.forEach(f => {
+  // the AI's answer shows up in front of the AI tools, fully readable and inside the stage
+  const atList = d => {
+    const [cx, cy] = center(list), scale = matchMedia("(max-width:820px)").matches ? .75 : .9;
+    move(d, cx, Math.min(cy, stage.getBoundingClientRect().bottom - 95 * scale - 8), scale);
+  };
+  const pseudo = (d, on) => d.querySelectorAll("[data-a]").forEach(f => {
     f.textContent = on ? f.dataset.a : f.dataset.b;
     f.className = on ? "tok" : "real";
   });
   const chipsOn = on => chips.forEach(c => c.classList.toggle("on", on));
+  const phase = n => phases.forEach((p, i) => p.classList.toggle("on", i === n));
 
   if (reduce) {
-    pseudo(true); chipsOn(true);
+    pseudo(doc, true); chipsOn(true); phases.forEach(p => p.classList.add("on"));
   } else {
     let timers = [], running = false;
     const at = (ms, fn) => timers.push(setTimeout(fn, ms));
     const cycle = () => {
       timers.forEach(clearTimeout); timers = [];
-      doc.style.transition = "none"; doc.style.transform = "none"; doc.style.opacity = 0;
-      pseudo(false); chipsOn(false); stage.classList.remove("scan");
-      void doc.offsetWidth; doc.style.transition = "";
+      [doc, reply].forEach(d => { d.style.transition = "none"; d.style.opacity = 0; });
+      doc.style.transform = "none"; go(reply, list, .35);
+      pseudo(doc, false); pseudo(reply, true); chipsOn(false); stage.classList.remove("scan"); phase(0);
+      void doc.offsetWidth; doc.style.transition = reply.style.transition = "";
+      // there
       at(150, () => { doc.style.opacity = 1; });
-      at(1500, () => go(box, .5));
-      at(2350, () => { stage.classList.add("scan"); pseudo(true); });
-      at(3500, () => { stage.classList.remove("scan"); between(); });
-      at(4900, () => { go(list, .35); doc.style.opacity = 0; chips.forEach((c, i) => at(i * 160 + 450, () => c.classList.add("on"))); });
-      at(8200, () => { if (running) cycle(); });
+      at(1500, () => go(doc, box, .5));
+      at(2350, () => { stage.classList.add("scan"); pseudo(doc, true); });
+      at(3500, () => { stage.classList.remove("scan"); between(doc); });
+      at(4900, () => { phase(1); go(doc, list, .35); doc.style.opacity = 0; chips.forEach((c, i) => at(i * 160 + 450, () => c.classList.add("on"))); });
+      // and back
+      at(7300, () => { chipsOn(false); atList(reply); reply.style.opacity = 1; });
+      at(9200, () => { phase(2); go(reply, box, .5); });
+      at(10050, () => { stage.classList.add("scan"); pseudo(reply, false); });
+      at(11200, () => { stage.classList.remove("scan"); reply.style.transform = "none"; });
+      at(15000, () => { if (running) cycle(); });
     };
     new IntersectionObserver(([e]) => {
       if (e.isIntersecting && !running) { running = true; cycle(); }

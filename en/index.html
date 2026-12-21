@@ -13,7 +13,7 @@
 <link rel="alternate" hreflang="de" href="https://linush427.github.io/pseudoc/">
 <link rel="alternate" hreflang="en" href="https://linush427.github.io/pseudoc/en/">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/site.css?v=202612201800">
+<link rel="stylesheet" href="../assets/site.css?v=202612211920">
 </head>
 <body>
 
@@ -22,6 +22,7 @@
     <a class="brand" href="#top"><img src="../assets/logo.svg" alt="" width="30" height="30">PseuDoc</a>
     <ul>
       <li><a href="#team">Team</a></li>
+      <li><a href="#why">Why PseuDoc?</a></li>
       <li><a href="#ai">AI</a></li>
       <li><a href="#pricing">Pricing</a></li>
     </ul>
@@ -64,11 +65,29 @@
   </div>
 </section>
 
+<section class="why" id="why">
+  <div class="wrap why-grid">
+    <div>
+      <h2>Why PseuDoc?</h2>
+      <p class="sub">AI summarises contracts, checks deadlines and drafts letters. But your documents contain names, addresses and account numbers that don’t belong with an AI provider.</p>
+      <p class="sub"><b>Redacting by hand takes time, and it is easy to miss something. PseuDoc does it for you.</b></p>
+    </div>
+    <div>
+      <h3 class="why-h">What does PseuDoc do?</h3>
+      <ol class="why-steps">
+        <li><div><h3>Find personal data</h3><p>PseuDoc searches your document for names, addresses, account numbers and more. You check the matches.</p></div></li>
+        <li><div><h3>Replace it with placeholders</h3><p><span class="real">Anna Schneider</span> becomes <span class="tok">[PERSON-1]</span>. The rest stays readable, so the AI can work with it.</p></div></li>
+        <li><div><h3>Bring the real names back</h3><p>PseuDoc puts the real data back into the AI’s answer, locally on your computer.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
 <section id="ai">
   <div class="wrap">
     <h2>AI gets the text. Not your client.</h2>
     <p class="sub">Your clients stay anonymous. Even to your favorite AI.</p>
-    <div class="stage" id="stage" role="img" aria-label="Animation: a document with real data goes through PseuDoc, comes out with pseudonyms and is sent to AI models.">
+    <div class="stage" id="stage" role="img" aria-label="Animation: a document with real data goes through PseuDoc, comes out with pseudonyms and is sent to AI models. The AI’s answer only contains placeholders. PseuDoc puts the real data back in, locally.">
       <div class="slot-doc" aria-hidden="true"></div>
       <div class="pbox" aria-hidden="true"><img src="../assets/logo.svg" alt=""><b>PseuDoc</b><small>offline</small></div>
       <ul class="ais" aria-hidden="true"><li>ChatGPT</li><li>Claude</li><li>Gemini</li></ul>
@@ -79,7 +98,15 @@
         <p>Address: <span class="real" data-a="[ADDRESS-1]">Lindenstr. 14</span></p>
         <p>E-mail: <span class="real" data-a="[EMAIL-1]">anna@mail.de</span></p>
       </div>
+      <div class="doc reply" aria-hidden="true">
+        <div class="t">AI’s answer <i>DOCX</i></div>
+        <p>To: <span class="real" data-a="[PERSON-1]">Anna Schneider</span></p>
+        <p>Address: <span class="real" data-a="[ADDRESS-1]">Lindenstr. 14</span></p>
+        <p>Your contract is checked.</p>
+        <p>Account: <span class="real" data-a="[IBAN-1]">DE89 3704 0044</span></p>
+      </div>
     </div>
+    <ol class="phases" id="phases"><li>Replace data with placeholders</li><li>AI only works with placeholders</li><li>Put the real data back, locally</li></ol>
   </div>
 </section>
 
@@ -166,6 +193,6 @@
   </div>
 </footer>
 
-<script src="../assets/site.js?v=202612182210"></script>
+<script src="../assets/site.js?v=202612211920"></script>
 </body>
 </html>

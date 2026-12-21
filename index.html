@@ -13,7 +13,7 @@
 <link rel="alternate" hreflang="de" href="https://linush427.github.io/pseudoc/">
 <link rel="alternate" hreflang="en" href="https://linush427.github.io/pseudoc/en/">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/site.css?v=202612201800">
+<link rel="stylesheet" href="assets/site.css?v=202612211920">
 </head>
 <body>
 
@@ -22,6 +22,7 @@
     <a class="brand" href="#top"><img src="assets/logo.svg" alt="" width="30" height="30">PseuDoc</a>
     <ul>
       <li><a href="#team">Team</a></li>
+      <li><a href="#warum">Warum PseuDoc?</a></li>
       <li><a href="#ki">KI</a></li>
       <li><a href="#preise">Preise</a></li>
     </ul>
@@ -64,11 +65,29 @@
   </div>
 </section>
 
+<section class="why" id="warum">
+  <div class="wrap why-grid">
+    <div>
+      <h2>Warum PseuDoc?</h2>
+      <p class="sub">KI fasst Verträge zusammen, prüft Fristen und schreibt Briefe. In Ihren Dokumenten stehen aber Namen, Adressen und Kontonummern, die nicht zu einem KI-Anbieter gehören.</p>
+      <p class="sub"><b>Von Hand schwärzen kostet Zeit, und schnell bleibt etwas stehen. Das übernimmt PseuDoc für Sie.</b></p>
+    </div>
+    <div>
+      <h3 class="why-h">Was macht PseuDoc?</h3>
+      <ol class="why-steps">
+        <li><div><h3>Persönliche Daten finden</h3><p>PseuDoc durchsucht Ihr Dokument nach Namen, Adressen, Kontonummern und mehr. Sie prüfen die Treffer.</p></div></li>
+        <li><div><h3>Durch Platzhalter ersetzen</h3><p>Aus <span class="real">Anna Schneider</span> wird <span class="tok">[PERSON-1]</span>. Der Rest bleibt lesbar, die KI kann damit arbeiten.</p></div></li>
+        <li><div><h3>Echte Namen zurückholen</h3><p>PseuDoc setzt die echten Daten lokal auf Ihrem Computer wieder in die Antwort der KI ein.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
 <section id="ki">
   <div class="wrap">
     <h2>Die KI bekommt den Text, nicht Ihren Mandanten.</h2>
     <p class="sub">Die KI weiß alles. Außer, um wen es geht.</p>
-    <div class="stage" id="stage" role="img" aria-label="Animation: Ein Dokument mit echten Daten läuft durch PseuDoc, kommt mit Pseudonymen heraus und wird an KI-Modelle geschickt.">
+    <div class="stage" id="stage" role="img" aria-label="Animation: Ein Dokument mit echten Daten läuft durch PseuDoc, kommt mit Pseudonymen heraus und wird an KI-Modelle geschickt. Die Antwort der KI enthält nur Platzhalter. PseuDoc setzt darin die echten Daten lokal wieder ein.">
       <div class="slot-doc" aria-hidden="true"></div>
       <div class="pbox" aria-hidden="true"><img src="assets/logo.svg" alt=""><b>PseuDoc</b><small>offline</small></div>
       <ul class="ais" aria-hidden="true"><li>ChatGPT</li><li>Claude</li><li>Gemini</li></ul>
@@ -79,7 +98,15 @@
         <p>Adresse: <span class="real" data-a="[ADRESSE-1]">Lindenstr. 14</span></p>
         <p>E-Mail: <span class="real" data-a="[E-MAIL-1]">anna@mail.de</span></p>
       </div>
+      <div class="doc reply" aria-hidden="true">
+        <div class="t">Antwort der KI <i>DOCX</i></div>
+        <p>An: <span class="real" data-a="[PERSON-1]">Anna Schneider</span></p>
+        <p>Adresse: <span class="real" data-a="[ADRESSE-1]">Lindenstr. 14</span></p>
+        <p>Ihr Vertrag ist geprüft.</p>
+        <p>Konto: <span class="real" data-a="[IBAN-1]">DE89 3704 0044</span></p>
+      </div>
     </div>
+    <ol class="phases" id="phases"><li>Daten durch Platzhalter ersetzen</li><li>KI arbeitet nur mit Platzhaltern</li><li>Echte Daten lokal wieder einsetzen</li></ol>
     <p class="quip">„Anna Schneider? Nie gehört.“ <span>Grüße, die KI</span></p>
   </div>
 </section>
@@ -167,6 +194,6 @@
   </div>
 </footer>
 
-<script src="assets/site.js?v=202612182210"></script>
+<script src="assets/site.js?v=202612211920"></script>
 </body>
 </html>
